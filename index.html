@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>蓝色警戒：关卡浏览器 · 非官方粉丝重制</title>
+    <script type="module" crossorigin src="./assets/index-DSWZPtet.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-DX_zo_V1.css">
+  </head>
+  <body>
+    <div id="mobile-warning" role="status" hidden>
+      <main>
+        <h1>暂不支持移动端</h1>
+        <p>请在电脑上使用 Chrome、Edge、Firefox 或 Safari 访问。</p>
+      </main>
+    </div>
+    <div id="entry">
+      <main class="entry-card">
+        <h1>蓝色警戒：关卡浏览器</h1>
+        <p class="note">
+          浏览《蓝色警戒》第一部的关卡、地形和单位。请自备游戏，选择安装目录或其中的 Data 目录。
+          文件只在你的设备上读取和解码，不会上传。
+        </p>
+        <p class="support-note">支持桌面版 Chrome、Edge、Firefox 和 Safari。暂不支持手机和平板。</p>
+        <div class="entry-actions">
+          <button id="restore-dir" type="button" hidden>继续使用上次的目录</button>
+          <button id="pick-dir" type="button">选择游戏目录</button>
+          <button id="enter" type="button" hidden>进入</button>
+        </div>
+        <button id="fallback-dir" class="text-button" type="button" hidden>改用目录上传</button>
+        <p id="selection-status" class="selection-status" aria-live="polite"></p>
+        <input
+          id="dir-input"
+          class="visually-hidden-input"
+          type="file"
+          webkitdirectory
+          multiple
+          tabindex="-1"
+          aria-label="选择游戏目录"
+        />
+        <div id="error-bar" role="alert" hidden></div>
+        <div class="entry-tools">
+          <button id="clear-cache" class="text-button" type="button">清空缓存</button>
+          <button id="copy-diagnostics" class="text-button" type="button">复制诊断信息</button>
+        </div>
+        <p id="tool-status" class="support-note" role="status"></p>
+        <details class="error-help">
+          <summary>遇到问题？查看错误码与处理方法</summary>
+          <table>
+            <thead>
+              <tr>
+                <th scope="col">错误码</th>
+                <th scope="col">问题</th>
+                <th scope="col">怎么处理</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row">E01</th>
+                <td>未识别游戏目录</td>
+                <td>选择第一部的安装根目录或 Data 目录。</td>
+              </tr>
+              <tr>
+                <th scope="row">E02</th>
+                <td>无法访问目录</td>
+                <td>允许浏览器读取目录，或重新选择目录。</td>
+              </tr>
+              <tr>
+                <th scope="row">E03</th>
+                <td>关卡文件缺失</td>
+                <td>检查游戏文件是否完整，或换一关浏览。</td>
+              </tr>
+              <tr>
+                <th scope="row">E04</th>
+                <td>文件无法解码</td>
+                <td>确认使用第一部的完整文件。需要求助时可复制诊断信息。</td>
+              </tr>
+              <tr>
+                <th scope="row">E05</th>
+                <td>本地缓存不可用</td>
+                <td>检查浏览器存储权限或剩余空间，再重试。</td>
+              </tr>
+              <tr>
+                <th scope="row">E06</th>
+                <td>无法复制</td>
+                <td>允许剪贴板权限，或手动复制显示的诊断信息。</td>
+              </tr>
+              <tr>
+                <th scope="row">E07</th>
+                <td>浏览器操作失败</td>
+                <td>重试，或改用目录上传。</td>
+              </tr>
+            </tbody>
+          </table>
+        </details>
+        <textarea id="diagnostic-output" aria-label="诊断信息" readonly hidden></textarea>
+        <footer>
+          蓝色警戒：关卡浏览器 · 非官方粉丝重制，与版权方无关。网站不提供原版游戏资源。
+        </footer>
+      </main>
+    </div>
+
+    <div id="app" hidden>
+      <aside id="sidebar">
+        <h1>关卡</h1>
+        <ul id="level-list"></ul>
+        <div id="mission-info" class="panel"></div>
+      </aside>
+
+      <main id="stage">
+        <div id="toolbar">
+          <button id="toggle-grid" type="button">网格</button>
+          <button id="toggle-markers" type="button">标记</button>
+          <button id="toggle-shadows" type="button" class="active">阴影</button>
+          <button id="toggle-full-terrain" type="button" aria-pressed="false">全分辨率地形</button>
+          <button id="clear-cache-stage" type="button">清空缓存</button>
+          <button id="copy-diagnostics-stage" type="button">复制诊断信息</button>
+          <span class="spacer"></span>
+          <label
+            >玩家
+            <select id="player-filter">
+              <option value="">全部</option>
+              <option value="0">玩家 0（蓝）</option>
+              <option value="1">玩家 1（绿）</option>
+              <option value="2">玩家 2（绿）</option>
+            </select>
+          </label>
+          <span id="hud" class="hud"></span>
+        </div>
+        <div id="canvas-wrap">
+          <canvas id="stage-canvas"></canvas>
+          <div id="info-panel" hidden></div>
+          <div id="stage-error" role="alert" hidden></div>
+          <p id="stage-status" role="status" hidden></p>
+          <textarea id="diagnostic-output-stage" aria-label="诊断信息" readonly hidden></textarea>
+        </div>
+        <div id="minimap-wrap">
+          <canvas id="minimap-canvas"></canvas>
+          <div id="minimap-viewport"></div>
+          <div id="minimap-note">小地图：示意，非原版配色</div>
+        </div>
+        <div id="note-bar">
+          说明：单位朝向为默认值（关卡数据无朝向字段）；炮头按外形推断的候选对应绘制（近似）；
+          单位阴影偏移为估计值（建筑不画阴影，等 .sha 通路）；小地图配色非原版。
+          玩家编号：0=蓝、1/2=绿（哪一方是人类未知）。
+        </div>
+      </main>
+    </div>
+
+  </body>
+</html>

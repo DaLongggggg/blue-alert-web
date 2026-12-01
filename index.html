@@ -4,9 +4,9 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>蓝色警戒：关卡浏览器 · 非官方粉丝重制</title>
-    <script type="module" crossorigin src="./assets/index-lb7eoM-t.js"></script>
+    <script type="module" crossorigin src="./assets/index-DJFK9UWT.js"></script>
     <link rel="modulepreload" crossorigin href="./assets/camera-D4wCA7I3.js">
-    <link rel="stylesheet" crossorigin href="./assets/index-DFOblRpx.css">
+    <link rel="stylesheet" crossorigin href="./assets/index-C9nUyuXG.css">
   </head>
   <body>
     <div id="mobile-warning" role="status" hidden>
@@ -104,9 +104,16 @@
 
     <div id="app" hidden>
       <aside id="sidebar">
-        <h1>关卡</h1>
-        <ul id="level-list"></ul>
-        <div id="mission-info" class="panel"></div>
+        <div id="minimap-wrap">
+          <canvas id="minimap-canvas"></canvas>
+          <div id="minimap-viewport"></div>
+          <div id="minimap-note">小地图：示意，非原版配色</div>
+        </div>
+        <div id="sidebar-scroll">
+          <h1>关卡</h1>
+          <ul id="level-list"></ul>
+          <div id="mission-info" class="panel"></div>
+        </div>
       </aside>
 
       <main id="stage">
@@ -137,11 +144,6 @@
             <p id="stage-status" role="status" hidden></p>
             <textarea id="diagnostic-output-stage" aria-label="诊断信息" readonly hidden></textarea>
           </div>
-        </div>
-        <div id="minimap-wrap">
-          <canvas id="minimap-canvas"></canvas>
-          <div id="minimap-viewport"></div>
-          <div id="minimap-note">小地图：示意，非原版配色</div>
         </div>
         <div id="note-bar">
           说明：单位朝向为默认值（关卡数据无朝向字段）；炮头按外形推断的候选对应绘制（近似）；

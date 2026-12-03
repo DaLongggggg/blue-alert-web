@@ -4,12 +4,12 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>原创沙盒 · 单位交战</title>
-    <script type="module" crossorigin src="./assets/sandbox-BYkSAdcv.js"></script>
+    <script type="module" crossorigin src="./assets/sandbox-DAinBpg2.js"></script>
     <link rel="modulepreload" crossorigin href="./assets/camera-D4wCA7I3.js">
-    <link rel="stylesheet" crossorigin href="./assets/sandbox-9g7YFi_E.css">
+    <link rel="stylesheet" crossorigin href="./assets/sandbox-CgMA0j13.css">
   </head>
   <body>
-    <main class="sandbox-shell">
+    <main class="sandbox-shell sandbox-playtest">
       <header class="sandbox-header">
         <h1>原创沙盒</h1>
         <nav class="sandbox-actions" aria-label="沙盒操作">
@@ -23,19 +23,21 @@
       <div id="sandbox-controls" class="sandbox-toolbar">
         <p>左键选取 · 右键地面移动 · 右键敌方攻击 · 拖动平移 · 滚轮缩放 · Esc 清除选择</p>
         <p class="sandbox-device-hint">请用带鼠标的桌面浏览器体验完整操作，并尽量放宽窗口。</p>
-        <p id="sandbox-replay-status" role="status"></p>
       </div>
-      <div id="sandbox-map-frame">
-        <canvas
-          id="sandbox-map"
-          aria-label="沙盒交战地图"
-          aria-describedby="sandbox-controls"
-        ></canvas>
+      <div id="sandbox-map-row">
+        <div id="sandbox-map-frame">
+          <canvas
+            id="sandbox-map"
+            aria-label="沙盒交战地图"
+            aria-describedby="sandbox-controls"
+          ></canvas>
+        </div>
       </div>
       <div class="sandbox-statusbar">
         <p id="sandbox-selection" aria-live="polite">未选择单位</p>
         <p id="sandbox-combat"></p>
         <p id="sandbox-status" role="status"></p>
+        <p id="sandbox-replay-status" role="status"></p>
       </div>
       <noscript>请启用 JavaScript 后打开沙盒。</noscript>
     </main>
